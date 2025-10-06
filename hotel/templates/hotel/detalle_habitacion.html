@@ -1,0 +1,28 @@
+{% extends "hotel/base.html" %}
+
+{% block content %}
+    <div class='detail-room'>
+        {% if habitacion %}
+
+        {% if habitacion.imagen %}
+            <img style="height: 19rem;" src="{{ habitacion.imagen.url }}" alt="imagen de producto">
+        {% endif %}
+
+        <h2>Detalles de {{habitacion.num_habitacion}}</h2>
+
+        <div>
+            <p>Habitación: {{habitacion.num_habitacion}}</p>
+            <p>Tipo de habitacion: {{habitacion.tipo}}</p>
+            <p>Numero de camas: {{habitacion.cantidad_camas}}</p>
+            <p>Vistas de la habitación: {{habitacion.vistas}}</p>
+
+            {% if request.user.is_authenticated %}
+                <a class="btn btn-primary" href="{% url 'createReserva' habitacion.id %}">Reservar</a>
+            {% else %}
+                <p style="color: rgb(177, 3, 3);">¡Registrese para poder reservar!</p>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+{% endblock %}
